@@ -40,7 +40,7 @@ def main() -> None:
     # ("::: name") while a closing fence is bare colons (":::"); a blank line
     # before a nested opener is left untouched since it cannot be told apart
     # from a wanted blank before a top-level block.
-    out = re.sub(r"^([ \t]*:{3,}[ \t]*\S.*)\n\n", r"\1\n", out, flags=re.M)
+    out = re.sub(r"^([ \t]*:{3,}[ \t]*[^\s:].*)\n\n", r"\1\n", out, flags=re.M)
     out = re.sub(r"\n\n([ \t]*:{3,}[ \t]*)$", r"\n\1", out, flags=re.M)
 
     sys.stdout.write(out)
