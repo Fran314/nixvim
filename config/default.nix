@@ -11,6 +11,7 @@
     ./autowrap
 
     ./gitsigns
+    ./diffview
   ];
 
   my.options = {
