@@ -200,6 +200,22 @@ in
               desc = "LSP: [W]orkspace [S]ymbols";
             };
           }
+          {
+            mode = "n";
+            key = "+d";
+            action.__raw = "function() vim.diagnostic.jump({ count = 1, float = true }) end";
+            options = {
+              desc = "Next diagnostic";
+            };
+          }
+          {
+            mode = "n";
+            key = "èd";
+            action.__raw = "function() vim.diagnostic.jump({ count = -1, float = true }) end";
+            options = {
+              desc = "Previous diagnostic";
+            };
+          }
         ];
 
         lspBuf = {
