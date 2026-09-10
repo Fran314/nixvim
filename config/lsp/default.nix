@@ -244,6 +244,9 @@ in
         };
       };
 
+      # dartls is NOT listed in servers above: flutter-tools starts and owns it.
+      # Enabling both would attach two clients to every Dart buffer.
+
       # This function gets run when an LSP attaches to a particular buffer.
       #   That is to say, every time a new file is opened that is associated with
       #   an lsp (for example, opening `main.rs` is associated with `rust_analyzer`) this
@@ -298,5 +301,20 @@ in
         end
       '';
     };
+
+    # https://nix-community.github.io/nixvim/plugins/flutter-tools/index.html
+    plugins.flutter-tools = mkIf cfg.full {
+      enable = true;
+      settings = {
+        lsp = {
+          capabilities.__raw = "require('blink.cmp').get_lsp_capabilities()";
+        };
+      };
+    };
+
+    # flutter-tools would otherwise prepend its own pinned Flutter
+    # SDK to nvim's PATH, shadowing the per-project dart/flutter that devenv or
+    # the project flake puts on PATH. Disabling it makes the project SDK win.
+    dependencies.flutter.enable = mkIf cfg.full false;
   };
 }

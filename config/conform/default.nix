@@ -128,6 +128,7 @@ in
 
           lua = [ "stylua" ];
           rust = [ "rustfmt" ];
+          dart = [ "dart_format" ];
           python = [ "ruff_format" ];
           haskell = [
             "fourmolu"
