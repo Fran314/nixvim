@@ -73,6 +73,7 @@ in
           fourmolu
           stylua
           rustfmt
+          gotools
           ruff
           stylish-haskell
           texlivePackages.latexindent
@@ -128,6 +129,7 @@ in
 
           lua = [ "stylua" ];
           rust = [ "rustfmt" ];
+          go = [ "goimports" ];
           dart = [ "dart_format" ];
           python = [ "ruff_format" ];
           haskell = [
