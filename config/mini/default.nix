@@ -56,6 +56,22 @@ in
     };
   };
 
+  extraConfigLuaPost = ''
+    local go_in = MiniFiles.go_in
+    MiniFiles.go_in = function(opts)
+      go_in(opts)
+      local state = MiniFiles.get_explorer_state()
+      if state == nil then return end
+      if state.depth_focus > 1 and state.branch[state.depth_focus] == state.anchor then
+        -- Automatically trim when entering a folder, so that if I accidentally go
+        -- too back (parent of cwd) the anchor doesn't say there and gets trimmed.
+        -- This does NOT trim everything, only up to the original anchor, so navigating
+        -- inside the cwd is safe and doesn't trim anything
+        MiniFiles.trim_left()
+      end
+    end
+  '';
+
   keymaps = lib.mkMerge [
     (keymap "n" "à" "<cmd>lua MiniFiles.open()<CR>")
     (keymap "n" "°" "<cmd>lua MiniFiles.open(vim.api.nvim_buf_get_name(0))<CR>")
